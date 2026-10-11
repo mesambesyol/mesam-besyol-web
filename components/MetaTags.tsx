@@ -31,9 +31,16 @@ const MetaTags: React.FC<MetaTagsProps> = ({ page, data }) => {
       const baseSchema = {
       "@context": "https://schema.org",
       "@type": ["Dentist", "MedicalClinic", "LocalBusiness"],
-      "name": `${t('appName')} | Bursa 7/24 Acil & Nöbetçi Diş Kliniği`,
-      "alternateName": "Mesam Beşyol Diş Kliniği",
-      "description": "Bursa Osmangazi'de 7/24 açık nöbetçi acil diş kliniği. Gece ve gündüz kesintisiz acil diş hekimi, implant, kanal tedavisi ve gülüş tasarımı.",
+      "name": "Mesam Beşyol Diş Kliniği",
+      "alternateName": [
+        "Mesam Beşyol",
+        "Mesam Bursa",
+        "Mesam Diş Bursa",
+        "Mesam Beşyol Diş Polikliniği",
+        "Bursa Mesam Diş Polikliniği",
+        "Bursa Mesam"
+      ],
+      "description": "Mesam Beşyol Diş Kliniği - Bursa Osmangazi'de 7/24 açık nöbetçi acil diş kliniği. Kurucu Diş Hekimi Hasan Sinankılı, dijital anestezi, sinüs lifting, implant ve gülüş tasarımı.",
       "image": logoUrl,
       "@id": siteUrl,
       "url": siteUrl,
@@ -101,8 +108,10 @@ const MetaTags: React.FC<MetaTagsProps> = ({ page, data }) => {
               const webSiteSchema = {
                   "@context": "https://schema.org",
                   "@type": "WebSite",
+                  "name": "Mesam Beşyol Diş Kliniği",
+                  "alternateName": ["Mesam Beşyol", "Mesam Bursa"],
                   "url": siteUrl,
-                   "potentialAction": {
+                  "potentialAction": {
                       "@type": "SearchAction",
                       "target": {
                           "@type": "EntryPoint",
@@ -111,7 +120,56 @@ const MetaTags: React.FC<MetaTagsProps> = ({ page, data }) => {
                       "query-input": "required name=search_term_string"
                   }
               };
-              return [baseSchema, faqSchema, webSiteSchema];
+              const siteNavigationSchema = {
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                "name": "Mesam Beşyol Ana Bölümler ve Hekimlerimiz",
+                "itemListElement": [
+                  {
+                    "@type": "SiteNavigationElement",
+                    "position": 1,
+                    "name": "Hekimlerimiz",
+                    "description": "Mesam Beşyol hekim kadrosu ve uzman diş hekimleri",
+                    "url": `${siteUrl}/hekimlerimiz`
+                  },
+                  {
+                    "@type": "SiteNavigationElement",
+                    "position": 2,
+                    "name": "Dt. Hasan Sinankılı",
+                    "description": "Mesam Beşyol Kurucu Diş Hekimi Hasan Sinankılı",
+                    "url": `${siteUrl}/hekimlerimiz/dt-hasan-sinankili`
+                  },
+                  {
+                    "@type": "SiteNavigationElement",
+                    "position": 3,
+                    "name": "Dijital Anestezi (Ağrısız İğne)",
+                    "description": "Mesam Beşyol ağrısız ve iğnesiz dijital anestezi tedavisi",
+                    "url": `${siteUrl}/hizmetlerimiz/dijital-anestezi`
+                  },
+                  {
+                    "@type": "SiteNavigationElement",
+                    "position": 4,
+                    "name": "Sinüs Lifting (Sinüs Yükseltme)",
+                    "description": "Mesam Beşyol sinüs lifting ve kemik grefti implant cerrahisi",
+                    "url": `${siteUrl}/hizmetlerimiz/sinus-lifting`
+                  },
+                  {
+                    "@type": "SiteNavigationElement",
+                    "position": 5,
+                    "name": "Klinik Ekibimiz",
+                    "description": "Mesam Beşyol idari, danışma ve klinik asistan ekibi",
+                    "url": `${siteUrl}/klinik-ekibimiz`
+                  },
+                  {
+                    "@type": "SiteNavigationElement",
+                    "position": 6,
+                    "name": "İletişim & 7/24 Acil Hat",
+                    "description": "Mesam Beşyol yol tarifi ve 7/24 acil randevu",
+                    "url": `${siteUrl}/iletisim`
+                  }
+                ]
+              };
+              return [baseSchema, faqSchema, webSiteSchema, siteNavigationSchema];
 
           case 'serviceDetail':
               const service = data as Service;
@@ -121,9 +179,10 @@ const MetaTags: React.FC<MetaTagsProps> = ({ page, data }) => {
                   "@type": "Service",
                   "serviceType": getLocalized(service.name),
                   "provider": {
-                      "@id": siteUrl
+                      "@id": siteUrl,
+                      "name": "Mesam Beşyol Diş Kliniği"
                   },
-                  "name": getLocalized(service.name),
+                  "name": `${getLocalized(service.name)} | Mesam Beşyol`,
                   "description": getLocalized(service.description)
               };
               return [baseSchema, serviceSchema];
@@ -138,7 +197,8 @@ const MetaTags: React.FC<MetaTagsProps> = ({ page, data }) => {
                   "jobTitle": getLocalized(doctor.title),
                   "image": doctor.imageUrl,
                   "worksFor": {
-                      "@id": siteUrl
+                      "@id": siteUrl,
+                      "name": "Mesam Beşyol Diş Kliniği"
                   }
               };
               return [baseSchema, personSchema];
@@ -196,18 +256,31 @@ const MetaTags: React.FC<MetaTagsProps> = ({ page, data }) => {
   if (page === 'serviceDetail' && data) {
     const service = data as Service;
     const serviceName = getLocalized(service.name);
-    title = `${serviceName} | ${t('appName')}`;
-    description = getLocalized(service.description);
+    if (service.id === 'dijital-anestezi') {
+      title = "Dijital Anestezi (Ağrısız İğne) | Mesam Beşyol Bursa";
+      description = "Bursa Osmangazi'de ağrısız ve iğnesiz dijital anestezi konforu! Diş hekimi ve iğne korkusuna son veren bilgisayar kontrollü anestezi teknolojisi Mesam Beşyol'da.";
+    } else if (service.id === 'sinus-lifting') {
+      title = "Sinüs Lifting (Sinüs Yükseltme) | Mesam Beşyol Bursa";
+      description = "Bursa Osmangazi'de uzman hekimlerle açık ve kapalı sinüs lifting ameliyatı ve kemik grefti cerrahisi. Yetersiz kemikte güvenli implant tedavisi Mesam Beşyol'da.";
+    } else {
+      title = `${serviceName} | Mesam Beşyol Diş Kliniği`;
+      description = `${getLocalized(service.description)} Mesam Beşyol 7/24 açık nöbetçi diş kliniğinde Bursa Osmangazi'de uzman hekimlerle uygulanmaktadır.`;
+    }
   } else if (page === 'doctorDetail' && data) {
     const doctor = data as Doctor;
     const doctorName = doctor.name;
     const doctorTitle = getLocalized(doctor.title);
-    title = `${doctorName} - ${doctorTitle} | ${t('appName')}`;
-    description = getLocalized(doctor.bio);
+    if (doctor.id === 'dt-hasan-sinankili') {
+      title = "Dt. Hasan Sinankılı - Kurucu Diş Hekimi | Mesam Beşyol Bursa";
+      description = "Mesam Beşyol Kurucu Diş Hekimi Hasan Sinankılı. İmplantoloji, ileri cerrahi ve estetik diş hekimliği uzmanlığıyla Bursa Osmangazi Mesam Beşyol'da 7/24 hizmetinizde.";
+    } else {
+      title = `${doctorName} - ${doctorTitle} | Mesam Beşyol Diş Kliniği`;
+      description = `${doctorName}, Mesam Beşyol Diş Kliniği bünyesinde güncel tedavi teknolojileri ve uzman hekim kadrosuyla Bursa Osmangazi'de hizmet vermektedir.`;
+    }
   } else if (page === 'blogPost' && data) {
     const post = data as BlogPost;
     const postTitle = getLocalized(post.title);
-    title = `${postTitle} | ${t('appName')}`;
+    title = `${postTitle} | Mesam Beşyol Diş Kliniği`;
     description = getLocalized(post.summary);
   } else if (['home', 'about', 'services', 'doctors', 'staff', 'blog', 'quiz', 'contact', 'appointment', 'kvkk', 'formSuccess', 'notFound'].includes(page)) {
     title = t(`meta.${page}.title` as any);
@@ -228,7 +301,7 @@ const MetaTags: React.FC<MetaTagsProps> = ({ page, data }) => {
     <Helmet>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <meta name="keywords" content="bursa 7 24 diş hekimi, bursa nöbetçi diş hekimi, bursa acil diş kliniği, bursa gece açık dişçi, osmangazi diş hekimi, beşyol diş kliniği, mesam beşyol bursa, acil diş ağrısı bursa, bursa diş hastanesi acil, implant bursa, zirkonyum bursa" />
+      <meta name="keywords" content="mesam bursa, mesam diş bursa, mesam bursa diş kliniği, bursa mesam, mesam beşyol bursa, hasan sinankılı mesam bursa, mesam bursa hekimlerimiz, dijital anestezi bursa, sinus lifting bursa, bursa 7 24 diş hekimi, bursa nöbetçi diş hekimi, osmangazi acil diş hekimi, bursa implant hekimi" />
       <meta name="geo.region" content="TR-16" />
       <meta name="geo.placename" content="Osmangazi, Bursa" />
       <meta name="geo.position" content="40.2198;29.0435" />

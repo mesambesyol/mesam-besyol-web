@@ -52,7 +52,7 @@ export const DOCTORS_DATA: Doctor[] = [
   {
     id: 'dt-burak-senol',
     name: 'Burak Şenol',
-    title: { tr: 'Mesul Müdür', en: 'Responsible Manager', de: 'Verantwortlicher Leiter' },
+    title: { tr: 'Diş Hekimi', en: 'Dentist', de: 'Zahnarzt' },
     imageUrl: 'https://i.imgur.com/hiRrliU.jpeg',
     bio: { 
       tr: 'Cumhuriyet Üniversitesi mezunu, cerrahi ve estetik diş tedavileri alanında deneyimli diş hekimi. Gömülü 20 yaş diş çekimleri ve implantoloji uygulamaları üzerine odaklanmıştır.',

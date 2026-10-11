@@ -2,7 +2,17 @@
 import { NavLinkItem } from '../types';
 import { SERVICES_DATA } from '../data/services';
 
-const serviceLinks: NavLinkItem[] = SERVICES_DATA.map(service => ({
+const priorityServiceIds = ['dijital-anestezi', 'sinus-lifting', 'implantoloji-cene-cerrahisi', 'gulus-tasarimi'];
+const sortedServices = [...SERVICES_DATA].sort((a, b) => {
+  const indexA = priorityServiceIds.indexOf(a.id);
+  const indexB = priorityServiceIds.indexOf(b.id);
+  if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+  if (indexA !== -1) return -1;
+  if (indexB !== -1) return 1;
+  return 0;
+});
+
+const serviceLinks: NavLinkItem[] = sortedServices.map(service => ({
   name: service.name,
   path: `/hizmetlerimiz/${service.id}`
 }));

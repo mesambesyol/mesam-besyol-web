@@ -59,7 +59,7 @@ export const deTranslations: TrTranslations = {
     email: "E-Mail",
     copyright: "Mesam Beşyol Zahnklinik. Alle Rechte vorbehalten.",
     availability: "24/7 Zahnärztlicher Notdienst",
-    lastUpdated: "Zuletzt aktualisiert: 22. August 2026",
+    lastUpdated: "Zuletzt aktualisiert: 11. Oktober 2026",
     socialMedia: {
       title: "Unsere Sozialen Medien",
       instagram: "Folgen Sie uns auf Instagram",

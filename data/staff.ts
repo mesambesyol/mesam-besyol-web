@@ -48,29 +48,6 @@ export const STAFF_DATA: StaffMember[] = [
     },
     order: 2
   },
-  {
-    id: 'isil-isik',
-    name: 'Işıl Işık',
-    role: {
-      tr: 'Diş Hekimi Asistanı',
-      en: 'Dental Assistant',
-      de: 'Zahnmedizinische Fachangestellte'
-    },
-    department: 'assistant',
-    departmentTitle: {
-      tr: 'Klinik Asistanları',
-      en: 'Clinical Assistants',
-      de: 'Klinikassistenz'
-    },
-    imageUrl: '/images/staff/isil-isik.png',
-    bio: {
-      tr: 'Tedavi esnasında hasta rahatlığı, hijyen ve hekim asistanlığı konularında deneyimli ekibimizin değerli bir üyesidir.',
-      en: 'An experienced member of our team dedicated to patient well-being, clinical hygiene, and operative assistance.',
-      de: 'Ein erfahrenes Teammitglied für Patientenbetreuung, klinische Hygiene und Behandlungsassistenz.'
-    },
-    order: 3
-  },
-
   // Danışma
   {
     id: 'samet-tabanli',
@@ -92,11 +69,11 @@ export const STAFF_DATA: StaffMember[] = [
       en: 'Welcomes patients from the first moment, guiding appointment planning and all front-desk inquiries.',
       de: 'Begrüßt Sie herzlich und betreut die Terminplanung sowie alle Patientenanfragen am Empfang.'
     },
-    order: 4
+    order: 3
   },
   {
-    id: 'ecem-ecem',
-    name: 'Ecem Ecem',
+    id: 'ecem-sali',
+    name: 'Ecem Salı',
     role: {
       tr: 'Hasta Kabul & Danışma',
       en: 'Reception & Patient Coordinator',
@@ -114,6 +91,6 @@ export const STAFF_DATA: StaffMember[] = [
       en: 'Represents our clinic’s warm communication with a friendly welcome and structured appointment coordination.',
       de: 'Repräsentiert unsere Klinik mit herzlichem Empfang und strukturierter Terminkoordination.'
     },
-    order: 5
+    order: 4
   }
 ];

@@ -57,7 +57,7 @@ export const trTranslations = {
     email: "E-posta",
     copyright: "Mesam Beşyol Diş Polikliniği. Tüm hakları saklıdır.",
     availability: "7/24 Acil Diş Hekimliği Hizmeti",
-    lastUpdated: "Son Güncelleme: 22 Ağustos 2026",
+    lastUpdated: "Son Güncelleme: 11 Ekim 2026",
     socialMedia: {
       title: "Sosyal Medya Hesaplarımız",
       instagram: "Bizi Instagram'da takip edin",
@@ -69,8 +69,8 @@ export const trTranslations = {
   },
   heroSlider: {
     slide1: {
-      title: "Mesam Beşyol Diş Kliniği'ne Hoş Geldiniz",
-      subtitle: "Bursa'da Sağlıklı Gülüşler İçin Buradayız",
+      title: "Mesam Beşyol Diş Kliniği",
+      subtitle: "Bursa Osmangazi'de 7/24 Kesintisiz Sağlıklı Gülüşler İçin Buradayız",
     },
     slide2: {
       title: "Güncel Tedavi Yöntemleri",
@@ -133,12 +133,12 @@ export const trTranslations = {
     visualAlt: "Mesam Beşyol Kariyer Başvurusu",
   },
   homePage: {
-    aboutOurClinicTitle: "Kliniğimiz Hakkında",
-    aboutSummary1: "Mesam Beşyol Diş Kliniği, Bursa Osmangazi'de ağız ve diş sağlığı alanında hizmet vermektedir. Kliniğimizde, güncel teknolojiler kullanılarak çeşitli diş hekimliği dallarında tedavi olanakları sunulmaktadır.",
-    aboutSummary2: "Amacımız, her hastamızın bireysel ihtiyaçlarına yönelik tedavi planları oluşturarak, ağız ve diş sağlığının korunmasına ve iyileştirilmesine katkıda bulunmaktır.",
-    teamImageAlt: "Mesam Beşyol Diş Kliniği Ekibi Bursa",
-    featuredDoctorsTitle: "Hekim Kadromuz",
-    treatmentAreasTitle: "Tedavi Alanlarımız",
+    aboutOurClinicTitle: "Mesam Beşyol Diş Kliniği",
+    aboutSummary1: "Mesam Beşyol Diş Kliniği, Bursa Osmangazi Beşyol'da 7/24 kesintisiz ağız ve diş sağlığı alanında hizmet vermektedir. Kliniğimizde, bilgisayarlı ağrısız dijital anestezi, sinüs lifting, implantoloji ve gülüş tasarımı alanlarında son teknoloji tedavi olanakları sunulmaktadır.",
+    aboutSummary2: "Kurucu Hekimimiz Hasan Sinankılı liderliğindeki uzman kadromuzla, hastalarımızın bireysel ihtiyaçlarına özel güvenilir tedavi planları oluşturuyoruz.",
+    teamImageAlt: "Mesam Beşyol Diş Kliniği Ekibi",
+    featuredDoctorsTitle: "Hekimlerimiz",
+    treatmentAreasTitle: "Tedavilerimiz & Teknolojiler",
     treatmentAreasSubtitle: "Sunduğumuz diş hekimliği hizmetleri hakkında genel bilgiler.",
     latestPostsTitle: "Blog'dan Son Yazılar",
     latestPostsSubtitle: "Diş sağlığı hakkında güncel bilgiler ve ipuçları.",
@@ -343,52 +343,52 @@ export const trTranslations = {
   },
   meta: {
     home: {
-      title: "Mesam Beşyol Diş Kliniği | Bursa 7/24 Acil & Nöbetçi Diş Hekimi",
-      description: "Bursa Osmangazi'de 7/24 açık nöbetçi acil diş kliniği! Gece ve gündüz uzman hekim kadrosuyla acil diş tedavisi, implant, 20'lik diş çekimi, kanal tedavisi ve estetik diş hekimliği için kesintisiz hizmetinizdeyiz."
+      title: "Mesam Beşyol Diş Kliniği | Bursa 7/24 Açık Nöbetçi Diş Hekimi Osmangazi",
+      description: "Mesam Beşyol Diş Kliniği - Bursa Osmangazi'de 7/24 açık nöbetçi acil diş polikliniği! Mesam Bursa aramalarınızda uzman kadro, Hasan Sinankılı, ağrısız dijital anestezi ve implant cerrahisi."
     },
     about: {
-      title: "Hakkımızda | Mesam Beşyol Diş Kliniği | Bursa",
-      description: "Mesam Beşyol Diş Kliniği'nin misyonu, vizyonu ve değerleri. Bursa'daki modern teknoloji ve hasta odaklı yaklaşımımızı keşfedin."
+      title: "Hakkımızda | Mesam Beşyol Diş Kliniği Bursa",
+      description: "Mesam Beşyol Diş Kliniği vizyonu ve uzman hekim kadrosu. Bursa Osmangazi'de son teknoloji cihazlar, dijital diş hekimliği ve hasta odaklı tedavi anlayışı."
     },
     kvkk: {
         title: "Kişisel Verilerin Korunması (KVKK) | Mesam Beşyol Diş Kliniği",
-        description: "Mesam Beşyol Diş Kliniği'nin Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca aydınlatma metni."
+        description: "Mesam Beşyol Diş Kliniği'nin Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca hasta aydınlatma metni."
     },
     services: {
-      title: "Hizmetlerimiz | İmplant, Gülüş Tasarımı | Mesam Beşyol Bursa",
-      description: "Bursa Mesam Beşyol'da sunulan tüm diş tedavi hizmetleri. İmplant, gülüş tasarımı, ortodonti, kanal tedavisi ve daha fazlası hakkında bilgi alın."
+      title: "Tedavilerimiz | Dijital Anestezi, Sinüs Lifting | Mesam Beşyol Bursa",
+      description: "Mesam Beşyol Diş Kliniği tedavileri: Bilgisayarlı ağrısız dijital anestezi, sinüs lifting (kemik tozu), implant, gülüş tasarımı ve 7/24 acil diş hizmeti."
     },
     doctors: {
-      title: "Hekimlerimiz | Mesam Beşyol Diş Kliniği Bursa",
-      description: "Mesam Beşyol Diş Kliniği'nin deneyimli hekim kadrosuyla tanışın. Bursa'daki diş hekimlerimiz hakkında bilgi edinin."
+      title: "Hekimlerimiz | Dt. Hasan Sinankılı & Uzman Kadro | Mesam Beşyol Bursa",
+      description: "Mesam Beşyol Diş Kliniği hekim kadrosu. Kurucu Diş Hekimi Hasan Sinankılı ve deneyimli diş hekimlerimiz ile Bursa Osmangazi'de 7/24 güvenli sağlık hizmeti."
     },
     staff: {
-      title: "Klinik Ekibimiz | Mesam Beşyol Diş Kliniği Bursa",
-      description: "Mesam Beşyol Diş Kliniği'nin yönetici, klinik asistanı ve danışma ekibiyle tanışın. Güler yüzlü ve kaliteli sağlık hizmeti."
+      title: "Klinik Ekibimiz | Mesam Beşyol Diş Kliniği",
+      description: "Mesam Beşyol Diş Kliniği yönetici, hasta danışmanı ve klinik asistan kadrosu. Güler yüzlü ve konforlu sağlık hizmeti."
     },
     blog: {
-      title: "Diş Sağlığı Blogu | Mesam Beşyol Diş Kliniği",
-      description: "Ağız ve diş sağlığı hakkında güncel bilgiler, ipuçları ve tedavi yöntemleri üzerine yazılar. Bursa'daki kliniğimizden uzman görüşleri."
+      title: "Diş Sağlığı Blogu | Mesam Beşyol Diş Kliniği Bursa",
+      description: "Ağız ve diş sağlığı, implantoloji, sinüs lifting ve dijital anestezi hakkında Mesam Beşyol hekimlerinden uzman tavsiyeleri ve rehberler."
     },
     quiz: {
       title: "Diş Sağlığı Testi | Mesam Beşyol Diş Kliniği",
-      description: "Diş sağlığı hakkındaki bilgilerinizi test edin. Eğlenceli ve bilgilendirici testimizle ağız sağlığı farkındalığınızı artırın."
+      description: "Ağız ve diş sağlığı bilgilerinizi eğlenceli testimiz ile ölçün, diş sağlığı farkındalığınızı artırın."
     },
     contact: {
-      title: "İletişim & Randevu | Mesam Beşyol Diş Kliniği | Bursa",
-      description: "Bursa Osmangazi'deki Mesam Beşyol Diş Kliniği'ne ulaşın. Adres, telefon ve randevu bilgileri için sayfamızı ziyaret edin. 7/24 acil hizmet."
+      title: "İletişim & 7/24 Randevu | Mesam Beşyol Diş Kliniği Bursa",
+      description: "Mesam Beşyol Diş Kliniği iletişim ve ulaşım bilgileri. Osmangazi Bursa'da 7/24 nöbetçi acil diş hattı: 0536 654 98 68."
     },
     appointment: {
-      title: "Online Randevu Al | Mesam Beşyol Diş Kliniği Bursa",
-      description: "Bursa Mesam Beşyol Diş Kliniği'nden online randevu alın. Formu doldurun, randevunuzu onaylamak için sizi arayalım. Hızlı ve kolay."
+      title: "Randevu Al | Mesam Beşyol Diş Kliniği",
+      description: "Mesam Beşyol Diş Kliniği online ve WhatsApp randevu sistemi. Hızlı kayıt oluşturun, hekimlerimiz sizi arasın."
     },
     formSuccess: {
       title: "Teşekkür Ederiz | Mesam Beşyol Diş Kliniği",
-      description: "Mesajınız kliniğimize başarıyla iletilmiştir. En kısa sürede sizinle iletişime geçeceğiz."
+      description: "Mesajınız Mesam Beşyol kliniğimize başarıyla iletilmiştir. En kısa sürede sizinle iletişime geçeceğiz."
     },
      notFound: {
         title: "404 Sayfa Bulunamadı | Mesam Beşyol Diş Kliniği",
-        description: "Aradığınız sayfa bulunamadı. Lütfen sitemizi keşfetmeye devam etmek için anasayfaya dönün."
+        description: "Aradığınız sayfa bulunamadı. Lütfen ana sayfaya dönerek devam edin."
     }
   }
 };

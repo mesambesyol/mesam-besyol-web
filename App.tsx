@@ -44,12 +44,25 @@ const App: React.FC = () => {
             <ReactRouterDom.Route path="/hekimlerimiz" element={<DoctorsPage />} />
             <ReactRouterDom.Route path="/hekimlerimiz/:slug" element={<DoctorDetailPage />} />
             <ReactRouterDom.Route path="/klinik-ekibimiz" element={<StaffPage />} />
+            <ReactRouterDom.Route path="/ekibimiz" element={<ReactRouterDom.Navigate to="/klinik-ekibimiz" replace />} />
+            <ReactRouterDom.Route path="/staff" element={<ReactRouterDom.Navigate to="/klinik-ekibimiz" replace />} />
             <ReactRouterDom.Route path="/blog" element={<BlogPage />} />
             <ReactRouterDom.Route path="/blog/:slug" element={<BlogPostPage />} />
             <ReactRouterDom.Route path="/test" element={<QuizPage />} />
             <ReactRouterDom.Route path="/iletisim" element={<ContactPage />} />
             <ReactRouterDom.Route path="/randevu" element={<AppointmentPage />} /> 
             <ReactRouterDom.Route path="/form-basarili" element={<FormSuccessPage />} />
+
+            {/* Legacy URL Redirects for Search Engines */}
+            <ReactRouterDom.Route path="/doctors" element={<ReactRouterDom.Navigate to="/hekimlerimiz" replace />} />
+            <ReactRouterDom.Route path="/doctors/:slug" element={<ReactRouterDom.Navigate to="/hekimlerimiz" replace />} />
+            <ReactRouterDom.Route path="/services" element={<ReactRouterDom.Navigate to="/hizmetlerimiz" replace />} />
+            <ReactRouterDom.Route path="/services/:slug" element={<ReactRouterDom.Navigate to="/hizmetlerimiz" replace />} />
+            <ReactRouterDom.Route path="/about" element={<ReactRouterDom.Navigate to="/hakkimizda" replace />} />
+            <ReactRouterDom.Route path="/contact" element={<ReactRouterDom.Navigate to="/iletisim" replace />} />
+            <ReactRouterDom.Route path="/appointment" element={<ReactRouterDom.Navigate to="/randevu" replace />} />
+            <ReactRouterDom.Route path="/kvkk" element={<ReactRouterDom.Navigate to="/kurumsal/kvkk" replace />} />
+
             <ReactRouterDom.Route path="*" element={<NotFoundPage />} />
           </ReactRouterDom.Routes>
         </main>

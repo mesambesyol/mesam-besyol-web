@@ -59,7 +59,7 @@ export const enTranslations: TrTranslations = {
     email: "Email",
     copyright: "Mesam Besyol Dental Clinic. All rights reserved.",
     availability: "24/7 Emergency Dental Service",
-    lastUpdated: "Last Updated: August 22, 2026",
+    lastUpdated: "Last Updated: October 11, 2026",
     socialMedia: {
       title: "Our Social Media Accounts",
       instagram: "Follow us on Instagram",

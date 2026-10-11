@@ -325,7 +325,7 @@ export const SERVICES_DATA: Service[] = [
     },
     icon: React.createElement(ShieldCheckIcon),
     imageUrl: 'https://i.imgur.com/02aK0dd.jpeg',
-    relatedDoctorIds: ['dt-burak-senol', 'dt-seher-kocabas'],
+    relatedDoctorIds: ['dt-hasan-sinankili', 'dt-burak-senol', 'dt-seher-kocabas'],
   },
   {
     id: 'estetik-dis-hekimligi',
@@ -1288,7 +1288,7 @@ export const SERVICES_DATA: Service[] = [
     },
     icon: React.createElement(AdjustmentsHorizontalIcon),
     imageUrl: 'https://i.imgur.com/trE8QJV.jpg',
-    relatedDoctorIds: ['dt-muhammet-karadag', 'dt-burak-senol'],
+    relatedDoctorIds: ['dt-hasan-sinankili', 'dt-muhammet-karadag'],
   },
   {
     id: 'sinus-lifting',
@@ -1335,6 +1335,6 @@ export const SERVICES_DATA: Service[] = [
     },
     icon: React.createElement(ShieldCheckIcon),
     imageUrl: 'https://i.imgur.com/xU8yUuN.jpeg',
-    relatedDoctorIds: ['dt-muhammet-karadag'],
+    relatedDoctorIds: ['dt-hasan-sinankili', 'dt-muhammet-karadag'],
   },
 ];

@@ -99,8 +99,8 @@ const HomePage: React.FC = () => {
           <SectionTitle theme="dark" title={t('homePage.treatmentAreasTitle')} subtitle={t('homePage.treatmentAreasSubtitle')} />
           {/* ServiceCarousel Implementation */}
           <ServiceCarousel services={allServices} />
-          
-          <div className="text-center mt-12">
+
+          <div className="text-center mt-10">
             <ReactRouterDom.Link
               to="/hizmetlerimiz"
               className="inline-flex items-center justify-center bg-white text-brand-blue hover:bg-sky-50 px-8 py-3.5 rounded-xl shadow-lg shadow-black/10 hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-95 font-semibold"
