@@ -40,7 +40,7 @@ export const STAFF_DATA: StaffMember[] = [
       en: 'Clinical Assistants',
       de: 'Klinikassistenz'
     },
-    imageUrl: '/images/staff/derya-sivri.png',
+    imageUrl: '/images/staff/derya-sivri.webp',
     bio: {
       tr: 'Tedavi süreçlerinde hekimlerimize titizlikle eşlik ederek hasta konforunu ve sterilizasyon standartlarını en üst düzeyde tutar.',
       en: 'Assists our dentists throughout treatments, ensuring utmost patient comfort and strict sterilization standards.',
@@ -85,7 +85,7 @@ export const STAFF_DATA: StaffMember[] = [
       en: 'Reception & Front Desk',
       de: 'Empfang & Aufnahme'
     },
-    imageUrl: '/images/staff/ecem-ecem.png',
+    imageUrl: '/images/staff/ecem-ecem.webp',
     bio: {
       tr: 'Güler yüzlü karşılaması ve organize randevu yönetimi ile kliniğimizin iletişim kalitesini temsil eder.',
       en: 'Represents our clinic’s warm communication with a friendly welcome and structured appointment coordination.',

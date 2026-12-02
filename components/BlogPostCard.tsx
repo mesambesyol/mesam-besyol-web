@@ -23,11 +23,19 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
   }
 
   const cardRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const [tiltStyle, setTiltStyle] = useState<React.CSSProperties>({});
   const [glarePosition, setGlarePosition] = useState<{ x: number; y: number; opacity: number }>({ x: 50, y: 50, opacity: 0 });
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  React.useEffect(() => {
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setImageLoaded(true);
+    }
+  }, [post.imageUrl]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (!cardRef.current || window.matchMedia('(hover: none)').matches) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -49,6 +57,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
   };
 
   const handleMouseLeave = () => {
+    if (window.matchMedia('(hover: none)').matches) return;
     setTiltStyle({
       transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
       transition: 'transform 0.4s ease-out',
@@ -67,15 +76,27 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
       >
         {/* Dynamic Soft Light Glare Overlay */}
         <div 
-          className="pointer-events-none absolute inset-0 rounded-2xl z-20 transition-opacity duration-300"
+          className="pointer-events-none hidden md:block absolute inset-0 rounded-2xl z-20 transition-opacity duration-300"
           style={{
             background: `radial-gradient(circle at ${glarePosition.x}% ${glarePosition.y}%, rgba(255,255,255,0.7) 0%, transparent 60%)`,
             opacity: glarePosition.opacity,
           }}
         />
 
-        <div className="flex-shrink-0 h-52 overflow-hidden relative">
-          <img className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108" src={post.imageUrl} alt={title} loading="lazy" />
+        <div className="flex-shrink-0 h-52 overflow-hidden relative bg-slate-200">
+          {!imageLoaded && <div className="absolute inset-0 skeleton-shimmer" aria-hidden="true" />}
+          <img
+            ref={imgRef}
+            className={`h-full w-full object-cover transition-[transform,opacity] duration-500 group-hover:scale-108 ${
+              imageLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+            src={post.imageUrl}
+            alt={title}
+            onLoad={() => setImageLoaded(true)}
+            onError={() => setImageLoaded(true)}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className="p-6 flex flex-col flex-grow relative z-10">
           <div className="text-xs font-medium text-slate-500 mb-3 flex items-center flex-wrap gap-x-3 gap-y-1">

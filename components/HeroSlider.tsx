@@ -138,15 +138,16 @@ const HeroSlider: React.FC<HeroSliderProps> = ({ slides, autoPlayInterval = 5000
         className="flex transition-transform duration-700 ease-in-out h-full"
         style={{ transform: `translateX(-${currentIndex * 100}%)` }}
       >
-        {slides.map((slide) => {
+        {slides.map((slide, slideIndex) => {
           const ctas = slide.ctas || [slide.cta1, slide.cta2, slide.cta3].filter(Boolean) as CtaButtonConfig[];
           return (
-            <div key={slide.id} className="relative w-full h-full flex-shrink-0">
+            <div key={slide.id} className="relative w-full h-full flex-shrink-0 bg-slate-900">
               <img
                 src={slide.imageUrl}
                 alt={t(slide.titleKey as any)}
                 className="w-full h-full object-cover"
-                loading="lazy"
+                loading={slideIndex === 0 ? 'eager' : 'lazy'}
+                decoding="async"
               />
               <div className="absolute inset-0 bg-black bg-opacity-50" />
               <div className={`absolute inset-0 flex flex-col items-center justify-center text-center p-4 sm:p-8 hero-text-container ${isTextVisible ? 'visible' : ''}`}>

@@ -23,8 +23,17 @@ const getSectionIcon = (iconKey?: DoctorDetailSection['icon']) => {
 const DoctorDetailPage: React.FC = () => {
   const { slug } = ReactRouterDom.useParams<{ slug: string }>();
   const { t, getLocalized } = useLanguage();
+  const [imageLoaded, setImageLoaded] = React.useState(false);
+  const imgRef = React.useRef<HTMLImageElement>(null);
   
   const doctor = DOCTORS_DATA.find(d => d.id === slug);
+
+  React.useEffect(() => {
+    setImageLoaded(false);
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setImageLoaded(true);
+    }
+  }, [slug]);
 
   if (!doctor) {
     return (
@@ -59,13 +68,21 @@ const DoctorDetailPage: React.FC = () => {
             <div className="grid lg:grid-cols-3 gap-x-12 gap-y-8">
               <aside className="lg:col-span-1 lg:sticky lg:top-20 self-start">
                 <div className="bg-white rounded-2xl border border-slate-100 shadow-xl overflow-hidden">
-                  <div className="aspect-w-1 aspect-h-1">
+                  <div className="aspect-w-1 aspect-h-1 relative bg-slate-200">
+                    {hasRealImage && !imageLoaded && (
+                      <div className="absolute inset-0 skeleton-shimmer" aria-hidden="true" />
+                    )}
                     {hasRealImage ? (
                       <img
-                        className="w-full h-full object-cover object-top"
+                        ref={imgRef}
+                        className={`w-full h-full object-cover object-top transition-opacity duration-300 ${
+                          imageLoaded ? 'opacity-100' : 'opacity-0'
+                        }`}
                         src={doctor.imageUrl}
                         alt={doctor.name}
-                        loading="lazy"
+                        onLoad={() => setImageLoaded(true)}
+                        loading="eager"
+                        decoding="async"
                       />
                     ) : (
                       <div className="w-full h-full bg-gray-200 flex items-center justify-center">

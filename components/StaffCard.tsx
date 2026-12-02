@@ -9,6 +9,14 @@ interface StaffCardProps {
 const StaffCard: React.FC<StaffCardProps> = ({ member }) => {
   const { getLocalized } = useLanguage();
   const [imageError, setImageError] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const imgRef = React.useRef<HTMLImageElement>(null);
+
+  React.useEffect(() => {
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setImageLoaded(true);
+    }
+  }, [member.imageUrl]);
 
   const role = getLocalized(member.role);
   const bio = member.bio ? getLocalized(member.bio) : '';
@@ -24,17 +32,25 @@ const StaffCard: React.FC<StaffCardProps> = ({ member }) => {
 
   return (
     <div 
-      className="relative flex flex-col h-full rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 bg-white/10 backdrop-blur-md border border-white/20 hover:border-sky-400/50 group"
+      className="relative flex flex-col h-full rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 bg-white/10 md:backdrop-blur-md border border-white/20 hover:border-sky-400/50 group"
     >
       {/* Image / Portrait Section */}
       <div className="relative w-full aspect-[4/5] bg-gradient-to-br from-brand-teal/80 via-brand-blue/70 to-slate-900 overflow-hidden flex items-center justify-center">
+        {member.imageUrl && !imageError && !imageLoaded && (
+          <div className="absolute inset-0 skeleton-shimmer-dark" aria-hidden="true" />
+        )}
         {member.imageUrl && !imageError ? (
           <img 
+            ref={imgRef}
             src={member.imageUrl} 
             alt={member.name}
+            onLoad={() => setImageLoaded(true)}
             onError={() => setImageError(true)}
-            className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110"
+            className={`w-full h-full object-cover object-top transition-[transform,opacity] duration-500 ease-out group-hover:scale-110 ${
+              imageLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
             loading="lazy"
+            decoding="async"
           />
         ) : (
           <div className="flex flex-col items-center justify-center text-center p-6 w-full h-full select-none">

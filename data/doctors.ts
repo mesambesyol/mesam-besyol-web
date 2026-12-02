@@ -6,7 +6,7 @@ export const DOCTORS_DATA: Doctor[] = [
     id: 'dt-hasan-sinankili',
     name: 'Hasan Sinankılı',
     title: { tr: 'Kurucu & Diş Hekimi', en: 'Founder & Dentist', de: 'Gründer & Zahnarzt' },
-    imageUrl: 'https://i.imgur.com/C3npTtG.jpeg',
+    imageUrl: '/images/doctors/hasan-sinankili.webp',
     bio: {
       tr: 'Sivas Cumhuriyet Üniversitesi 2017 mezunu, deneyimli ve girişimci bir hekimdir. İmplantoloji ve ileri cerrahi alanlarında aldığı eğitimlerle güncel tedavi yöntemleri sunmaktadır.',
       en: 'A 2017 graduate of Sivas Cumhuriyet University, he is an experienced and entrepreneurial dentist. He offers current treatment methods with his training in implantology and advanced surgery.',
@@ -53,7 +53,7 @@ export const DOCTORS_DATA: Doctor[] = [
     id: 'dt-burak-senol',
     name: 'Burak Şenol',
     title: { tr: 'Diş Hekimi', en: 'Dentist', de: 'Zahnarzt' },
-    imageUrl: 'https://i.imgur.com/hiRrliU.jpeg',
+    imageUrl: '/images/doctors/burak-senol.webp',
     bio: { 
       tr: 'Cumhuriyet Üniversitesi mezunu, cerrahi ve estetik diş tedavileri alanında deneyimli diş hekimi. Gömülü 20 yaş diş çekimleri ve implantoloji uygulamaları üzerine odaklanmıştır.',
       en: 'A graduate of Cumhuriyet University, an experienced dentist in surgical and aesthetic dental treatments, focused on impacted wisdom tooth extractions and implantology applications.',
@@ -93,7 +93,7 @@ export const DOCTORS_DATA: Doctor[] = [
     id: 'dt-seher-kocabas',
     name: 'Seher Kocabaş',
     title: { tr: 'Diş Hekimi', en: 'Dentist', de: 'Zahnärztin' },
-    imageUrl: 'https://i.imgur.com/xTmji2A.jpeg',
+    imageUrl: '/images/doctors/seher-kocabas.webp',
     bio: { 
       tr: 'Sivas Cumhuriyet Üniversitesi mezunu, gülüş tasarımı ve implant cerrahisi başta olmak üzere estetik diş hekimliği alanında yetkin bir profesyoneldir.',
       en: 'A graduate of Sivas Cumhuriyet University, a competent professional in aesthetic dentistry, especially in smile design and implant surgery.',
@@ -128,7 +128,7 @@ export const DOCTORS_DATA: Doctor[] = [
     id: 'dt-ugurcan-dagalp',
     name: 'Uğurcan Dağalp',
     title: { tr: 'Diş Hekimi', en: 'Dentist', de: 'Zahnarzt' },
-    imageUrl: 'https://i.imgur.com/vvLPvpP.jpeg',
+    imageUrl: '/images/doctors/ugurcan-dagalp.webp',
     bio: { 
       tr: 'Süleyman Demirel Üniversitesi Diş Hekimliği Fakültesi\'nden 2019 yılında mezun olmuştur. Mesleki tecrübesiyle hastalarımıza modern ve etkili tedavi çözümleri sunmaktadır.',
       en: 'Graduated from Süleyman Demirel University Faculty of Dentistry in 2019. With his professional experience, he offers modern and effective treatment solutions to our patients.',
@@ -157,7 +157,7 @@ export const DOCTORS_DATA: Doctor[] = [
     id: 'dt-furkan-akyildiz',
     name: 'Furkan Akyıldız',
     title: { tr: 'Diş Hekimi', en: 'Dentist', de: 'Zahnarzt' },
-    imageUrl: 'https://i.imgur.com/k61SlfE.jpeg',
+    imageUrl: '/images/doctors/furkan-akyildiz.webp',
     bio: { 
       tr: 'Ankara Yıldırım Beyazıt Üniversitesi mezunu, estetik ve restoratif tedavilere odaklanmış genç ve dinamik bir diş hekimidir.',
       en: 'A young and dynamic dentist, graduate of Ankara Yıldırım Beyazıt University, focused on aesthetic and restorative treatments.',
@@ -192,7 +192,7 @@ export const DOCTORS_DATA: Doctor[] = [
     id: 'dt-busra-beyhan',
     name: 'Büşra Beyhan',
     title: { tr: 'Diş Hekimi', en: 'Dentist', de: 'Zahnärztin' },
-    imageUrl: 'https://i.imgur.com/01M1haK.jpeg',
+    imageUrl: '/images/doctors/busra-beyhan.webp',
     bio: { 
       tr: 'Ankara Gazi Üniversitesi mezunu, estetik restorasyonlar ve çocuk diş hekimliği konularında ilgili, iletişimi güçlü bir hekimdir.',
       en: 'A graduate of Ankara Gazi University, she is a communicative physician interested in aesthetic restorations and pediatric dentistry.',
@@ -239,7 +239,7 @@ export const DOCTORS_DATA: Doctor[] = [
     id: 'dt-emir-hacioglu',
     name: 'Emir Hacıoğlu',
     title: { tr: 'Diş Hekimi', en: 'Dentist', de: 'Zahnarzt' },
-    imageUrl: 'https://i.imgur.com/Ey8hFao.jpeg',
+    imageUrl: '/images/doctors/emir-hacioglu.webp',
     bio: { 
       tr: 'Kliniğimizin değerli hekimlerinden Emir Hacıoğlu, hastalarına kapsamlı diş sağlığı hizmetleri sunarak, sağlıklı gülüşlere kavuşmalarına yardımcı olmaktadır.',
       en: 'One of the valuable dentists of our clinic, Emir Hacıoğlu provides comprehensive dental health services to his patients, helping them achieve healthy smiles.',
@@ -258,7 +258,7 @@ export const DOCTORS_DATA: Doctor[] = [
     id: 'dt-senem-koc',
     name: 'Senem Koç',
     title: { tr: 'Diş Hekimi', en: 'Dentist', de: 'Zahnärztin' },
-    imageUrl: '/images/doctors/senem-koc.png',
+    imageUrl: '/images/doctors/senem-koc.webp',
     bio: { 
       tr: 'Estetik diş hekimliği ve koruyucu diş sağlığı konularında uzmanlaşmış, güler yüzlü ve deneyimli hekimimiz.',
       en: 'Specialized in aesthetic dentistry and preventive dental health, our friendly and experienced dentist.',

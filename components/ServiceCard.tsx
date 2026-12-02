@@ -13,13 +13,21 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, isFeatured = false }
   const { getLocalized, t } = useLanguage();
   const name = getLocalized(service.name);
   const description = getLocalized(service.description);
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
   
   const cardRef = useRef<HTMLDivElement>(null);
   const [tiltStyle, setTiltStyle] = useState<React.CSSProperties>({});
   const [glarePosition, setGlarePosition] = useState<{ x: number; y: number; opacity: number }>({ x: 50, y: 50, opacity: 0 });
 
+  React.useEffect(() => {
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setImageLoaded(true);
+    }
+  }, [service.imageUrl]);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (!cardRef.current || window.matchMedia('(hover: none)').matches) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -42,6 +50,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, isFeatured = false }
   };
 
   const handleMouseLeave = () => {
+    if (window.matchMedia('(hover: none)').matches) return;
     setTiltStyle({
       transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
       transition: 'transform 0.4s ease-out',
@@ -63,7 +72,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, isFeatured = false }
       >
         {/* Dynamic Soft Light Glare Overlay */}
         <div 
-          className="pointer-events-none absolute inset-0 rounded-2xl z-20 transition-opacity duration-300"
+          className="pointer-events-none hidden md:block absolute inset-0 rounded-2xl z-20 transition-opacity duration-300"
           style={{
             background: `radial-gradient(circle at ${glarePosition.x}% ${glarePosition.y}%, rgba(255,255,255,0.8) 0%, transparent 60%)`,
             opacity: glarePosition.opacity,
@@ -77,8 +86,19 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, isFeatured = false }
             </div>
           </div>
         ) : (
-          <div className="h-48 overflow-hidden flex-shrink-0 relative">
-            <img className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108" src={service.imageUrl} alt={name} loading="lazy" />
+          <div className="h-48 overflow-hidden flex-shrink-0 relative bg-slate-200">
+            {!imageLoaded && <div className="absolute inset-0 skeleton-shimmer" aria-hidden="true" />}
+            <img
+              ref={imgRef}
+              className={`w-full h-full object-cover transition-[transform,opacity] duration-500 group-hover:scale-108 ${
+                imageLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
+              src={service.imageUrl}
+              alt={name}
+              onLoad={() => setImageLoaded(true)}
+              loading="lazy"
+              decoding="async"
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
           </div>
         )}
